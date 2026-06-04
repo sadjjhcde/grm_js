@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Grow Reduce Model</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+</body>
+<script>
+    let canvas = document.getElementById('canvas');
+    let context = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    // let pixel = context.createImageData(1,1);
+    // let pixelData  = pixel.data;
+
+    let cellSize = 3;
+    let cellWidth = Math.floor(canvas.width / cellSize) + 1;
+    let cellHeight = Math.floor(canvas.height / cellSize) + 1;
+
+    //
+    let cells = [];
+    for (let i = 0; i < cellWidth; i++) {
+        let cellsY = [];
+        for (let j = 0; j < cellHeight; j++) {
+            //let cell = Math.floor(Math.random() * 4);
+            let cell = {};
+            cell.red = 0;
+            cell.green = 0;
+            cell.blue = 0;
+            cellsY.push(cell);
+        }
+        cells.push(cellsY);
+    }
+
+    for (let i = 0; i < 300; i++) {
+        cells[Math.floor(Math.random() * cellWidth)][Math.floor(Math.random() * cellHeight)].red = 255;
+        cells[Math.floor(Math.random() * cellWidth)][Math.floor(Math.random() * cellHeight)].green = 255;
+        cells[Math.floor(Math.random() * cellWidth)][Math.floor(Math.random() * cellHeight)].blue = 255;
+    }
+
+    function tick() {
+
+        //update
+        for (let i = 0; i < cellWidth; i++) {
+            for (let j = 0; j < cellHeight; j++) {
+                let cell = cells[i][j];
+                if (cell.red == 255) {
+                    if (i > 0) {
+                        if (cells[i-1][j].red < 255) {
+                            cells[i-1][j].red += 25;
+                            if (cells[i-1][j].red > 255) {
+                                cells[i-1][j].red = 255;
+                            }
+                        }
+                        if (cells[i-1][j].green > 0) {
+                            cells[i-1][j].green -= 50;
+                            if (cells[i-1][j].green < 0) {
+                                cells[i-1][j].green = 0;
+                            }
+                        }
+                    }
+                    if (i < cellWidth-1) {
+                        if (cells[i+1][j].red < 255) {
+                            cells[i+1][j].red += 25;
+                            if (cells[i+1][j].red > 255) {
+                                cells[i+1][j].red = 255;
+                            }
+                        }
+                        if (cells[i+1][j].green > 0) {
+                            cells[i+1][j].green -= 50;
+                            if (cells[i+1][j].green < 0) {
+                                cells[i+1][j].green = 0;
+                            }
+                        }
+                    }
+                    if (j > 0) {
+                        if (cells[i][j-1].red < 255) {
+                            cells[i][j-1].red += 25;
+                            if (cells[i][j-1].red > 255) {
+                                cells[i][j-1].red = 255;
+                            }
+                        }
+                        if (cells[i][j-1].green > 0) {
+                            cells[i][j-1].green -= 50;
+                            if (cells[i][j-1].green < 0) {
+                                cells[i][j-1].green = 0;
+                            }
+                        }
+                    }
+                    if (j < cellHeight-1) {
+                        if (cells[i][j+1].red < 255) {
+                            cells[i][j+1].red += 25;
+                            if (cells[i][j+1].red > 255) {
+                                cells[i][j+1].red = 255;
+                            }
+                        }
+                        if (cells[i][j+1].green > 0) {
+                            cells[i][j+1].green -= 50;
+                            if (cells[i][j+1].green < 0) {
+                                cells[i][j+1].green = 0;
+                            }
+                        }
+                    }
+                }
+
+                if (cell.green == 255) {
+                    if (i > 0) {
+                        if (cells[i-1][j].green < 255) {
+                            cells[i-1][j].green += 25;
+                            if (cells[i-1][j].green > 255) {
+                                cells[i-1][j].green = 255;
+                            }
+                        }
+                        if (cells[i-1][j].blue > 0) {
+                            cells[i-1][j].blue -= 50;
+                            if (cells[i-1][j].blue < 0) {
+                                cells[i-1][j].blue = 0;
+                            }
+                        }
+                    }
+                    if (i < cellWidth-1) {
+                        if (cells[i+1][j].green < 255) {
+                            cells[i+1][j].green += 25;
+                            if (cells[i+1][j].green > 255) {
+                                cells[i+1][j].green = 255;
+                            }
+                        }
+                        if (cells[i+1][j].blue > 0) {
+                            cells[i+1][j].blue -= 50;
+                            if (cells[i+1][j].blue < 0) {
+                                cells[i+1][j].blue = 0;
+                            }
+                        }
+                    }
+                    if (j > 0) {
+                        if (cells[i][j-1].green < 255) {
+                            cells[i][j-1].green += 25;
+                            if (cells[i][j-1].green > 255) {
+                                cells[i][j-1].green = 255;
+                            }
+                        }
+                        if (cells[i][j-1].blue > 0) {
+                            cells[i][j-1].blue -= 50;
+                            if (cells[i][j-1].blue < 0) {
+                                cells[i][j-1].blue = 0;
+                            }
+                        }
+                    }
+                    if (j < cellHeight-1) {
+                        if (cells[i][j+1].green < 255) {
+                            cells[i][j+1].green += 25;
+                            if (cells[i][j+1].green > 255) {
+                                cells[i][j+1].green = 255;
+                            }
+                        }
+                        if (cells[i][j+1].blue > 0) {
+                            cells[i][j+1].blue -= 50;
+                            if (cells[i][j+1].blue < 0) {
+                                cells[i][j+1].blue = 0;
+                            }
+                        }
+                    }
+                }
+
+
+                if (cell.blue == 255) {
+                    if (i > 0) {
+                        if (cells[i-1][j].blue < 255) {
+                            cells[i-1][j].blue += 25;
+                            if (cells[i-1][j].blue > 255) {
+                                cells[i-1][j].blue = 255;
+                            }
+                        }
+                        if (cells[i-1][j].red > 0) {
+                            cells[i-1][j].red -= 50;
+                            if (cells[i-1][j].red < 0) {
+                                cells[i-1][j].red = 0;
+                            }
+                        }
+                    }
+                    if (i < cellWidth-1) {
+                        if (cells[i+1][j].blue < 255) {
+                            cells[i+1][j].blue += 25;
+                            if (cells[i+1][j].blue > 255) {
+                                cells[i+1][j].blue = 255;
+                            }
+                        }
+                        if (cells[i+1][j].red > 0) {
+                            cells[i+1][j].red -= 50;
+                            if (cells[i+1][j].red < 0) {
+                                cells[i+1][j].red = 0;
+                            }
+                        }
+                    }
+                    if (j > 0) {
+                        if (cells[i][j-1].blue < 255) {
+                            cells[i][j-1].blue += 25;
+                            if (cells[i][j-1].blue > 255) {
+                                cells[i][j-1].blue = 255;
+                            }
+                        }
+                        if (cells[i][j-1].red > 0) {
+                            cells[i][j-1].red -= 50;
+                            if (cells[i][j-1].red < 0) {
+                                cells[i][j-1].red = 0;
+                            }
+                        }
+                    }
+                    if (j < cellHeight-1) {
+                        if (cells[i][j+1].blue < 255) {
+                            cells[i][j+1].blue += 25;
+                            if (cells[i][j+1].blue > 255) {
+                                cells[i][j+1].blue = 255;
+                            }
+                        }
+                        if (cells[i][j+1].red > 0) {
+                            cells[i][j+1].red -= 50;
+                            if (cells[i][j+1].red < 0) {
+                                cells[i][j+1].red = 0;
+                            }
+                        }
+                    }
+                }
+
+                
+
+
+                // if (i < cellWidth-1  && isMost(cells[i+1][j], cell)) {
+                //     cell = cells[i+1][j];
+                // }
+                // if (j > 0 && isMost(cells[i][j-1], cell)) {
+                //     cell = cells[i][j-1];
+                // }
+                // if (j < cellHeight-1 && isMost(cells[i][j+1], cell)) {
+                //     cell = cells[i][j+1];
+                // }
+
+            }
+        }
+
+        //draw
+        context.fillStyle = '#ffc30f';
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < cellWidth; i++) {
+            for (let j = 0; j < cellHeight; j++) {
+                let cell = cells[i][j];
+                context.fillStyle = 'rgb(' + cell.red + ', ' + cell.green + ', ' + cell.blue + ')';
+                context.fillRect(i * cellSize, j * cellSize, cellSize, cellSize);
+            }
+        }
+        setTimeout(tick, 10);
+    }
+
+    setTimeout(tick, 10);
+</script>
+</html>
